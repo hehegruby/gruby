@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Bota</title>
+</head>
+<body>
+    <h1>Dashboard Discord</h1>
+    <p>Zalogowany jako: <strong><%= user.username %>#<%= user.discriminator %></strong></p>
+
+    <h2>Ustawienia AutoMod</h2>
+    <% if (!settings || settings.length === 0) { %>
+        <p>Brak zapisanych ustawień.</p>
+    <% } else { %>
+        <ul>
+        <% settings.forEach(s => { %>
+            <li>Guild ID: <%= s.guild_id %>, Banned Words: <%= s.banned_words %>, Spam Timeout: <%= s.spam_timeout %></li>
+        <% }) %>
+        </ul>
+    <% } %>
+
+    <h3>Edytuj ustawienia AutoMod</h3>
+    <form action="/update-settings" method="POST">
+        <label>Guild ID: <input type="text" name="guild_id" required></label><br>
+        <label>Banned Words (oddzielone przecinkami): <input type="text" name="banned_words"></label><br>
+        <label>Spam Timeout (ms): <input type="number" name="spam_timeout"></label><br>
+        <button type="submit">Zapisz</button>
+    </form>
+
+    <p><a href="/logout">Wyloguj</a></p>
+</body>
+</html>

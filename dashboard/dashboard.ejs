@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Bota</title>
+</head>
+<body>
+    <h1>Dashboard Discord</h1>
+    <p>Zalogowany jako: <%= user.username %>#<%= user.discriminator %></p>
+
+    <h2>Ustawienia AutoMod</h2>
+    <% if (settings.length === 0) { %>
+        <p>Brak zapisanych ustawień.</p>
+    <% } else { %>
+        <ul>
+        <% settings.forEach(s => { %>
+            <li>Guild ID: <%= s.guild_id %>, Banned Words: <%= s.banned_words %>, Spam Timeout: <%= s.spam_timeout %></li>
+        <% }) %>
+        </ul>
+    <% } %>
+</body>
+</html>

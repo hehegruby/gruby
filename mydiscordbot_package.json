@@ -1,0 +1,17 @@
+{
+  "name": "mydiscordbot",
+  "version": "1.0.0",
+  "description": "Advanced Discord Bot with moderation, logging, automod, welcome/goodbye messages, and self-roles.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "YourName",
+  "license": "MIT",
+  "dependencies": {
+    "discord.js": "^14.14.0",
+    "dotenv": "^16.3.0",
+    "sqlite3": "^5.1.6"
+  }
+}
